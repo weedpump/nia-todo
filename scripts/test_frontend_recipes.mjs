@@ -396,7 +396,12 @@ try {
   const numberFits = await page.locator('#recipe-view-servings').evaluate(input => {
     const style = getComputedStyle(input), canvas = document.createElement('canvas'), context = canvas.getContext('2d');
     context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    return context.measureText(input.value).width <= input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    // Measure against the rendered content box: clientWidth semantics for
+    // form controls vary across engine versions, the rect does not.
+    const rect = input.getBoundingClientRect();
+    const contentWidth = rect.width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth)
+      - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    return context.measureText(input.value).width <= contentWidth;
   });
   assert.equal(numberFits, true, 'maximum portion value remains fully visible');
   await page.fill('#recipe-view-servings', '0.5'); await page.locator('#recipe-view-servings').press('Tab');
