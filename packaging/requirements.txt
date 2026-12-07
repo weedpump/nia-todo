@@ -9,7 +9,7 @@ bcrypt==5.1.0
 beautifulsoup4==4.15.0
 certifi==2026.11.20
 cffi==2.1.1
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
 click==8.5.1
 cryptography==51.0.1
 extruct==0.18.0
