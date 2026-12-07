@@ -11,7 +11,7 @@ certifi==2026.11.20
 cffi==2.1.1
 charset-normalizer==3.5.2
 click==8.5.1
-cryptography==50.0.2
+cryptography==51.0.1
 extruct==0.18.0
 fastapi==0.165.0
 frostwork==0.2.2
