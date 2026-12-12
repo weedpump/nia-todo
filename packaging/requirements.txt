@@ -13,7 +13,7 @@ charset-normalizer==3.5.3
 click==8.5.1
 cryptography==51.0.1
 extruct==0.18.0
-fastapi==0.165.0
+fastapi==0.166.0
 frostwork==0.2.2
 frozenlist==1.8.0
 h11==0.16.0
