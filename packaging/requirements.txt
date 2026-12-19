@@ -35,7 +35,7 @@ py-vapid==1.9.6
 pycparser==3.12
 pydantic==2.14.4
 PyJWT==2.15.1
-pyparsing==3.3.3
+pyparsing==3.3.4
 pyrdfa3==3.6.5
 python-dotenv==1.2.4
 pywebpush==2.5.0
