@@ -1453,7 +1453,7 @@
   "admin.braindump.customSystemPrompt": "自定义系统提示/说明",
   "admin.braindump.customSystemPromptPlaceholder": "可选。留空以使用内置的 BrainDump 提取器提示。",
   "admin.braindump.sttProvider": "STT 提供商",
-  "admin.braindump.sttProvider.remoteWhisper": "远程whisper.cpp服务器",
+  "admin.braindump.sttProvider.remoteWhisper": "外部语音转文字服务器",
   "admin.braindump.sttProvider.localWhisper": "本地whisper.cpp CLI回退",
   "admin.braindump.sttUrl": "STT 网址",
   "admin.braindump.sttLanguage": "STT语言",

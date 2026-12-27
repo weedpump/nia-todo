@@ -166,6 +166,7 @@ run_step "Security Runtime Code Ownership" python3 scripts/test_runtime_code_own
 run_step "Security Avatar Pixel Limit" python3 scripts/test_avatar_pixel_limit.py
 run_step "Avatar Profile Updates" python3 scripts/test_avatar_profile_update.py
 run_step "BrainDump Services" python3 scripts/test_braindump_v2_services.py
+run_step "BrainDump Remote STT Upload" python3 scripts/test_braindump_remote_stt_upload.py
 run_step "BrainDump Extractor Normalization" python3 scripts/test_braindump_v2_extractor_normalization.py
 run_step "Quantity Unit Spellings" python3 scripts/test_quantity_units.py
 run_step "Quantity Registry Refresh" python3 scripts/test_quantity_registry_update.py

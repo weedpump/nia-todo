@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Custom system prompt / instructions",
   "admin.braindump.customSystemPromptPlaceholder": "Optional. Leave empty to use the built-in BrainDump extractor prompt.",
   "admin.braindump.sttProvider": "STT provider",
-  "admin.braindump.sttProvider.remoteWhisper": "Remote whisper.cpp server",
+  "admin.braindump.sttProvider.remoteWhisper": "External speech-to-text server",
   "admin.braindump.sttProvider.localWhisper": "Local whisper.cpp CLI fallback",
   "admin.braindump.sttUrl": "STT URL",
   "admin.braindump.sttLanguage": "STT language",

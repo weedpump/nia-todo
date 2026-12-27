@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Anpassad systemuppmaning / instruktioner",
   "admin.braindump.customSystemPromptPlaceholder": "Valfritt. Lämna tomt för att använda den inbyggda BrainDump-extraktorn.",
   "admin.braindump.sttProvider": "STT-leverantör",
-  "admin.braindump.sttProvider.remoteWhisper": "Fjärrserver för whisper.cpp",
+  "admin.braindump.sttProvider.remoteWhisper": "Extern server för tal-till-text",
   "admin.braindump.sttProvider.localWhisper": "Lokal whisper.cpp CLI fallback",
   "admin.braindump.sttUrl": "STT URL",
   "admin.braindump.sttLanguage": "STT-språk",

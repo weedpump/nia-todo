@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/lang/de/spec/v2.0.0.html).
 
+## [4.1.0] - 2026-12-28
+
+### Added
+- BrainDump can now use OpenAI-compatible speech-to-text servers that accept WAV uploads only, such as parakeet.cpp with Fluid Speech Pro. Browser and mobile recordings that arrive as webm or ogg are converted with ffmpeg before the remote request, and the conversion time is reported separately from the transcription time. WAV uploads are forwarded untouched, so existing whisper.cpp servers keep working exactly as before.
+- The admin BrainDump settings now name the remote speech-to-text provider generically instead of calling it a whisper.cpp server; the stored provider value is unchanged.
+
 ## [4.0.2] - 2026-11-13
 
 ### Security

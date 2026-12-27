@@ -523,10 +523,35 @@ def _extract_transcript_from_stt_response(body: bytes, content_type: str) -> str
     return " ".join(transcript.split())
 
 
-def _transcribe_remote_whisper(audio: bytes, filename: str, content_type: str, config: dict) -> tuple[float, str]:
+def _is_wav_payload(audio: bytes) -> bool:
+    """Return True when the uploaded bytes already are a RIFF/WAVE file."""
+    return len(audio) >= 12 and audio[:4] == b"RIFF" and audio[8:12] == b"WAVE"
+
+
+def _prepare_remote_stt_upload(audio: bytes, filename: str, content_type: str) -> tuple[str, bytes, str, float]:
+    """Normalise the upload for remote STT servers that only accept WAV input.
+
+    Returns (filename, payload, content_type, conversion_ms). WAV input is forwarded
+    unchanged, so whisper.cpp servers keep receiving the original recording. Other
+    containers (webm/ogg, as recorded by browsers and mobile clients) are converted
+    with ffmpeg first, which parakeet.cpp based servers such as Fluid Speech Pro require.
+    """
+    if _is_wav_payload(audio):
+        return filename, audio, content_type or "audio/wav", 0.0
+    suffix = Path(filename).suffix or ".audio"
+    with tempfile.TemporaryDirectory(prefix="nia-braindump-stt-") as tmp:
+        raw_path = Path(tmp) / f"segment{suffix}"
+        wav_path = Path(tmp) / "segment.wav"
+        raw_path.write_bytes(audio)
+        conversion_ms = _convert_audio_to_wav(raw_path, wav_path)
+        return wav_path.name, wav_path.read_bytes(), "audio/wav", conversion_ms
+
+
+def _transcribe_remote_whisper(audio: bytes, filename: str, content_type: str, config: dict) -> tuple[float, float, str]:
     stt_url = str(config.get("stt_url") or "").strip()
     if not stt_url:
         raise RuntimeError("BrainDump STT URL is not configured")
+    upload_name, upload_bytes, upload_type, conversion_ms = _prepare_remote_stt_upload(audio, filename, content_type)
     fields = {
         "response_format": "json",
         "temperature": "0.0",
@@ -535,7 +560,7 @@ def _transcribe_remote_whisper(audio: bytes, filename: str, content_type: str, c
     language = str(config.get("stt_language") or "").strip()
     if language and language.lower() != "auto":
         fields["language"] = language
-    body, multipart_type = _build_multipart_form_data(fields, {"file": (filename, audio, content_type)})
+    body, multipart_type = _build_multipart_form_data(fields, {"file": (upload_name, upload_bytes, upload_type)})
     headers = {"Content-Type": multipart_type}
     stt_token = str(config.get("stt_token") or "").strip()
     if stt_token:
@@ -549,7 +574,8 @@ def _transcribe_remote_whisper(audio: bytes, filename: str, content_type: str, c
     except Exception as exc:
         raise RuntimeError(f"remote STT request failed: {exc}") from exc
     elapsed_ms = (time.perf_counter() - started) * 1000
-    return elapsed_ms, _extract_transcript_from_stt_response(response_body, response_type)
+    transcript = _extract_transcript_from_stt_response(response_body, response_type)
+    return conversion_ms, elapsed_ms, transcript
 
 
 
@@ -1088,8 +1114,10 @@ def _transcribe_live_audio_bytes(audio_bytes: bytes, content_type: str, segment_
         raise RuntimeError("audio segment too small")
     suffix = ".webm" if "webm" in content_type else ".ogg" if "ogg" in content_type else ".audio"
     if stt_provider == "whisper_cpp_remote":
-        stt_ms, transcript = _transcribe_remote_whisper(audio_bytes, f"segment-{segment_id}{suffix}", content_type or "application/octet-stream", config)
-        return 0.0, stt_ms, transcript, stt_provider
+        convert_ms, stt_ms, transcript = _transcribe_remote_whisper(
+            audio_bytes, f"segment-{segment_id}{suffix}", content_type or "application/octet-stream", config
+        )
+        return convert_ms, stt_ms, transcript, stt_provider
     with tempfile.TemporaryDirectory(prefix="nia-braindump-live-") as tmp:
         tmpdir = Path(tmp)
         raw_path = tmpdir / f"segment-{segment_id}{suffix}"
