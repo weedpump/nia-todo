@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Niestandardowy monit/instrukcje systemowe",
   "admin.braindump.customSystemPromptPlaceholder": "Opcjonalne. Pozostaw puste, aby użyć wbudowanego monitu ekstraktora BrainDump.",
   "admin.braindump.sttProvider": "Dostawca STT",
-  "admin.braindump.sttProvider.remoteWhisper": "Zdalny serwer whistle.cpp",
+  "admin.braindump.sttProvider.remoteWhisper": "Zewnętrzny serwer rozpoznawania mowy",
   "admin.braindump.sttProvider.localWhisper": "Lokalna rezerwa CLI programu „szept.cpp”.",
   "admin.braindump.sttUrl": "Adres URL STT",
   "admin.braindump.sttLanguage": "Język STT",

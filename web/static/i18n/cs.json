@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Vlastní systémová výzva / pokyny",
   "admin.braindump.customSystemPromptPlaceholder": "Volitelné. Chcete-li použít vestavěnou výzvu extraktoru BrainDump, ponechte prázdné.",
   "admin.braindump.sttProvider": "poskytovatel STT",
-  "admin.braindump.sttProvider.remoteWhisper": "Vzdálený server whisper.cpp",
+  "admin.braindump.sttProvider.remoteWhisper": "Externí server pro převod řeči na text",
   "admin.braindump.sttProvider.localWhisper": "Local whisper.cpp CLI záložní",
   "admin.braindump.sttUrl": "STT URL",
   "admin.braindump.sttLanguage": "jazyk STT",

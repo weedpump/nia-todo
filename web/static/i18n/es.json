@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Aviso/instrucciones personalizadas del sistema",
   "admin.braindump.customSystemPromptPlaceholder": "Opcional. Déjelo vacío para utilizar el indicador de extracción BrainDump integrado.",
   "admin.braindump.sttProvider": "proveedor STT",
-  "admin.braindump.sttProvider.remoteWhisper": "Servidor remoto susurro.cpp",
+  "admin.braindump.sttProvider.remoteWhisper": "Servidor externo de voz a texto",
   "admin.braindump.sttProvider.localWhisper": "Reserva local de CLI de Whisper.cpp",
   "admin.braindump.sttUrl": "URL STT",
   "admin.braindump.sttLanguage": "lenguaje STT",

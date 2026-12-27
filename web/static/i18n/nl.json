@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Aangepaste systeemprompt/instructies",
   "admin.braindump.customSystemPromptPlaceholder": "Optioneel. Laat dit leeg om de ingebouwde BrainDump-extractorprompt te gebruiken.",
   "admin.braindump.sttProvider": "STT-aanbieder",
-  "admin.braindump.sttProvider.remoteWhisper": "Externe fluister.cpp-server",
+  "admin.braindump.sttProvider.remoteWhisper": "Externe spraak-naar-tekst-server",
   "admin.braindump.sttProvider.localWhisper": "Lokale fluister.cpp CLI-fallback",
   "admin.braindump.sttUrl": "STT-URL",
   "admin.braindump.sttLanguage": "STT-taal",

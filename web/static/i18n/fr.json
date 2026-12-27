@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Invite/instructions système personnalisées",
   "admin.braindump.customSystemPromptPlaceholder": "Facultatif. Laissez vide pour utiliser l’invite d’extraction BrainDump intégrée.",
   "admin.braindump.sttProvider": "Fournisseur STT",
-  "admin.braindump.sttProvider.remoteWhisper": "Serveur Whisper.cpp distant",
+  "admin.braindump.sttProvider.remoteWhisper": "Serveur externe de reconnaissance vocale",
   "admin.braindump.sttProvider.localWhisper": "Solution de secours locale pour la CLI murmure.cpp",
   "admin.braindump.sttUrl": "URL STT",
   "admin.braindump.sttLanguage": "Langue STT",

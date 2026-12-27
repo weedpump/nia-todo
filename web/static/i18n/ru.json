@@ -1455,7 +1455,7 @@
   "admin.braindump.customSystemPrompt": "Пользовательские системные подсказки/инструкции",
   "admin.braindump.customSystemPromptPlaceholder": "Необязательно. Оставьте пустым, чтобы использовать встроенную подсказку экстрактора BrainDump.",
   "admin.braindump.sttProvider": "STT-провайдер",
-  "admin.braindump.sttProvider.remoteWhisper": "Удаленный сервер шепота.cpp",
+  "admin.braindump.sttProvider.remoteWhisper": "Внешний сервер распознавания речи",
   "admin.braindump.sttProvider.localWhisper": "Локальный резервный вариант интерфейса командной строки шепота.cpp",
   "admin.braindump.sttUrl": "URL-адрес STT",
   "admin.braindump.sttLanguage": "язык STT",
