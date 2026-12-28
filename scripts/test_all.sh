@@ -162,6 +162,7 @@ run_step "Dashboard Preferences Sync" python3 scripts/test_dashboard_preferences
 run_step "Security Github Action Pins" python3 scripts/test_github_action_pins.py
 run_step "Android CLI Workflow Contract" python3 scripts/test_android_cli_workflow.py
 run_step "Playwright Workflow Contract" python3 scripts/test_playwright_workflow.py
+run_step "Packaging ffmpeg Contract" python3 scripts/test_packaging_ffmpeg.py
 run_step "Security Runtime Code Ownership" python3 scripts/test_runtime_code_ownership.py
 run_step "Security Avatar Pixel Limit" python3 scripts/test_avatar_pixel_limit.py
 run_step "Avatar Profile Updates" python3 scripts/test_avatar_profile_update.py

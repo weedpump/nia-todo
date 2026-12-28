@@ -184,7 +184,7 @@ Version: ${VERSION}
 Section: web
 Priority: optional
 Architecture: all
-Depends: python3 (>= 3.10), python3-venv, adduser, sudo
+Depends: python3 (>= 3.10), python3-venv, adduser, sudo, ffmpeg
 Maintainer: nia-todo maintainers
 Description: Self-hosted todo system with bundled native app downloads
 EOF

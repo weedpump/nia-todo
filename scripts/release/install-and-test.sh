@@ -55,5 +55,7 @@ for _ in $(seq 1 60); do
 done
 curl -sf "${NIA_TODO_URL}/api/setup/status" >/dev/null || { echo "❌ Service never became ready" >&2; sudo journalctl -u "${SERVICE}" --no-pager -n 100 >&2; exit 1; }
 
+command -v ffmpeg >/dev/null || { echo "❌ ffmpeg is missing after installing the package" >&2; exit 1; }
+
 echo "🧪 Running test suite against the installed package..."
 ./scripts/test_all.sh
