@@ -9,6 +9,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# BrainDump converts browser recordings (webm/ogg) to WAV before sending them
+# to a speech-to-text server, so ffmpeg has to exist in the image.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt ./
 COPY wheelhouse ./wheelhouse
 RUN pip install --no-cache-dir --no-index --find-links=wheelhouse -r requirements.txt \

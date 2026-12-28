@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/lang/de/spec/v2.0.0.html).
 
+## [4.1.1] - 2026-12-28
+
+### Fixed
+- The server package now depends on `ffmpeg` and the Docker image installs it, matching the existing dependency handling. BrainDump voice capture converts browser recordings to WAV before sending them to the speech-to-text server, so an installation without ffmpeg failed with `[Errno 2] No such file or directory: 'ffmpeg'`.
+
 ## [4.1.0] - 2026-12-28
 
 ### Added
