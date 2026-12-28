@@ -9,7 +9,7 @@ import subprocess
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = "mcr.microsoft.com/playwright:v1.65.2-resolute@sha256:c424a656aef80684464f8cf7d7b44317454ebe9899aeb231fc887767fcb28fab"
+IMAGE = "mcr.microsoft.com/playwright:v1.66.1-resolute@sha256:07fc423d482c7c7f6d901f2f0ed3b1c8d091210f10d413a4ea03d8d3a24ec8d7"
 
 
 def load_workflow(name: str) -> dict:

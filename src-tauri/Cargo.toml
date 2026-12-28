@@ -25,7 +25,7 @@ tauri-build = { version = "2.7.1", features = [] }
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tauri = { version = "2.12.1", features = ["tray-icon"] }
+tauri = { version = "2.13.1", features = ["tray-icon"] }
 url = "2"
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
@@ -40,9 +40,9 @@ ashpd = { version = "0.14.0", features = ["global_shortcuts"] }
 base64 = "0.22"
 futures-util = "0.3"
 futures-channel = "0.3"
-gtk = "0.18"
-gdkwayland-sys = "0.18"
-gdkx11-sys = "0.18"
+gtk = "0.19"
+gdkwayland-sys = "0.19"
+gdkx11-sys = "0.19"
 libc = "0.2"
 minisign-verify = "0.3"
 rand = "0.10"
