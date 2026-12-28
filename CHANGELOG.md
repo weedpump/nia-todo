@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/lang/de/spe
 - BrainDump can now use OpenAI-compatible speech-to-text servers that accept WAV uploads only, such as parakeet.cpp with Fluid Speech Pro. Browser and mobile recordings that arrive as webm or ogg are converted with ffmpeg before the remote request, and the conversion time is reported separately from the transcription time. WAV uploads are forwarded untouched, so existing whisper.cpp servers keep working exactly as before.
 - The admin BrainDump settings now name the remote speech-to-text provider generically instead of calling it a whisper.cpp server; the stored provider value is unchanged.
 
+### Maintenance
+- Updated Python dependencies: FastAPI 0.168.4, Starlette 1.11.2, uvicorn 0.58.0, uvloop 0.24.0, http-ece 1.2.3, lxml-html-clean 0.4.9, soupsieve 4.1.6, PyYAML 6.0.5, idna 3.22, pyparsing 3.3.4, urllib3 2.8.1.
+- Updated Rust crates: serde 1.0.230, serde_json 1.0.157, libc 0.2.192, ashpd 0.14.3, rand 0.10.5, minisign-verify 0.3.2.
+- Updated frontend tooling: lucide 1.96.0, @tauri-apps/cli 2.13.1, Playwright 1.66.1.
+
 ## [4.0.2] - 2026-11-13
 
 ### Security
