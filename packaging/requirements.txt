@@ -37,7 +37,7 @@ pydantic==2.14.4
 PyJWT==2.15.1
 pyparsing==3.3.4
 pyrdfa3==3.6.5
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 pywebpush==2.5.0
 PyYAML==6.0.5
 rdflib==7.6.0
